@@ -1,0 +1,132 @@
+# VentureFellowships MCP & 2026 Fellowship Directory
+
+Zero-auth **Model Context Protocol (MCP)** server and verified **2026 directory of 60 startup fellowships, 0%-equity grants, and student VC programs** for **Claude**, **Cursor**, **Windsurf**, **Antigravity**, and **OpenAI Codex** — built by [VentureFellowships](https://venturefellowships.com/).
+
+- **Direct Streamable HTTP MCP Endpoint:** `https://venturefellowships.com/api/mcp`
+- **Official MCP Registry:** `com.venturefellowships/fellowships`
+- **1-Click Student-VC Calendar (.ics):** [Subscribe to all 15 Student-VC deadlines](https://venturefellowships.com/api/ics?track=student-vc-fellowships)
+- **1-Click Rolling Grants Calendar (.ics):** [Subscribe to open rolling fellowships](https://venturefellowships.com/api/ics?filter=rolling)
+- **Markdown Agent Search:** `https://venturefellowships.com/.well-known/search?q=non-dilutive&limit=10`
+
+---
+
+## Option 1 — Direct Streamable HTTP (Recommended, Zero Install)
+
+### Claude Code CLI
+```bash
+claude mcp add --transport http venturefellowships https://venturefellowships.com/api/mcp
+```
+
+### Cursor / Windsurf / Claude Desktop JSON
+```json
+{
+  "mcpServers": {
+    "venturefellowships": {
+      "url": "https://venturefellowships.com/api/mcp"
+    }
+  }
+}
+```
+
+### OpenAI Codex CLI (`~/.codex/config.toml`)
+```toml
+[mcp_servers.venturefellowships]
+url = "https://venturefellowships.com/api/mcp"
+```
+
+---
+
+## Option 2 — Local Stdio Bridge (`npx`, Node >= 18)
+
+```json
+{
+  "mcpServers": {
+    "venturefellowships": {
+      "command": "npx",
+      "args": ["-y", "github:theguysaccount/venturefellowships-mcp"]
+    }
+  }
+}
+```
+
+---
+
+## 5 Zero-Auth MCP Tools
+
+| Tool | Purpose | Key Parameters |
+| :--- | :--- | :--- |
+| `search_fellowships` | Filter all 60 verified fellowships by keyword, track, equity model, or eligibility | `query`, `equityModel`, `track`, `eligibility`, `limit` |
+| `get_fellowship_rubric` | Pull verified funding terms, cadence, disqualifiers, and prep rubric for any slug | `slug` (e.g. `bessemer-fellows`, `ewor`) |
+| `compare_fellowships` | Side-by-side equity, capital terms, and prep priorities for any 2 fellowships | `slugA`, `slugB` |
+| `match_fellowships_for_founder` | Rank best-fit programs by applicant stage, 0%-equity preference, and domain | `stage`, `preferZeroEquity`, `domain`, `limit` |
+| `score_fellowship_memo` | Grade a draft fellowship memo (60+ chars) on 5 committee axes and return a scorecard link | `programSlug`, `memo`, `applicantStage`, `lang` |
+
+---
+
+## 2026 Student & Early-Career VC Fellowships (15 Verified Programs)
+
+> **Direct Calendar Feed:** [Download all 15 Student-VC prep reminders (.ics)](https://venturefellowships.com/api/ics?track=student-vc-fellowships) · [Full Interactive Track Hub & 60s Scorer](https://venturefellowships.com/tracks/student-vc-fellowships)
+
+| Program | Organization | Model | Published Capital / Terms | Prep & Calendar |
+| :--- | :--- | :--- | :--- | :--- |
+| [Kleiner Perkins Fellows](https://venturefellowships.com/fellowships/kleiner-perkins-fellows) | Kleiner Perkins | Paid Internship / Fellowship | Paid summer internship compensation provided by the host Kleiner Perkins portfolio startup, paired with zero-cost f... | [Score 60s](https://venturefellowships.com/copilot?program=kleiner-perkins-fellows) · [.ics](https://venturefellowships.com/api/ics?slug=kleiner-perkins-fellows) |
+| [Bessemer Venture Partners Fellows](https://venturefellowships.com/fellowships/bessemer-fellows) | Bessemer Venture Partners | Paid Internship / Fellowship | Paid summer startup internship compensation from host portfolio companies plus curated BVP investor sessions, found... | [Score 60s](https://venturefellowships.com/copilot?program=bessemer-fellows) · [.ics](https://venturefellowships.com/api/ics?slug=bessemer-fellows) |
+| [Dorm Room Fund](https://venturefellowships.com/fellowships/dorm-room-fund) | Dorm Room Fund (backed by First Round Capital) | Program / Community | Student partner fellowship provides real investment committee experience without upfront cost; student-founder inve... | [Score 60s](https://venturefellowships.com/copilot?program=dorm-room-fund) · [.ics](https://venturefellowships.com/api/ics?slug=dorm-room-fund) |
+| [Rough Draft Ventures](https://venturefellowships.com/fellowships/rough-draft-ventures) | Rough Draft Ventures (backed by General Catalyst) | Program / Community | Student venture fellowship with mentorship from General Catalyst investors; capital deployed to student founders us... | [Score 60s](https://venturefellowships.com/copilot?program=rough-draft-ventures) · [.ics](https://venturefellowships.com/api/ics?slug=rough-draft-ventures) |
+| [Contrary Fellowship](https://venturefellowships.com/fellowships/contrary-fellowship) | Contrary | Program / Community | Non-dilutive fellowship community offering mentorship, startup career opportunities, research exposure, and founder... | [Score 60s](https://venturefellowships.com/copilot?program=contrary-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=contrary-fellowship) |
+| [Pear VC Fellows](https://venturefellowships.com/fellowships/pear-vc-fellows) | Pear VC | Program / Community | Campus venture fellowship with direct partner mentorship, scouting experience, and access to Pear VC startup progra... | [Score 60s](https://venturefellowships.com/copilot?program=pear-vc-fellows) · [.ics](https://venturefellowships.com/api/ics?slug=pear-vc-fellows) |
+| [Accel Scholars](https://venturefellowships.com/fellowships/accel-scholars) | Accel | Program / Community | Non-dilutive mentorship, networking, and technical community programming hosted by Accel (separate from equity-base... | [Score 60s](https://venturefellowships.com/copilot?program=accel-scholars) · [.ics](https://venturefellowships.com/api/ics?slug=accel-scholars) |
+| [Lightspeed Venture Partners Fellowship](https://venturefellowships.com/fellowships/lightspeed-fellowship) | Lightspeed Venture Partners | Non-Dilutive Grant | Historically structured as a non-dilutive summer grant/stipend plus workspace and partner mentorship (confirm live ... | [Score 60s](https://venturefellowships.com/copilot?program=lightspeed-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=lightspeed-fellowship) |
+| [Greylock Techfair / Fellows](https://venturefellowships.com/fellowships/greylock-fellows) | Greylock Partners | Program / Community | Zero-cost selective technical talent community and recruiting showcase connecting engineers directly with paid inte... | [Score 60s](https://venturefellowships.com/copilot?program=greylock-fellows) · [.ics](https://venturefellowships.com/api/ics?slug=greylock-fellows) |
+| [Contrary Research Fellowship](https://venturefellowships.com/fellowships/contrary-research-fellowship) | Contrary | Program / Community | Non-dilutive part-time research and editorial fellowship producing public private-company teardowns inside the Cont... | [Score 60s](https://venturefellowships.com/copilot?program=contrary-research-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=contrary-research-fellowship) |
+| [.406 Ventures Student Fellows](https://venturefellowships.com/fellowships/406-ventures-student-fellows) | .406 Ventures | Program / Community | Non-dilutive two-year student founder mentorship and operator community hosted by .406 Ventures (0% equity taken fo... | [Score 60s](https://venturefellowships.com/copilot?program=406-ventures-student-fellows) · [.ics](https://venturefellowships.com/api/ics?slug=406-ventures-student-fellows) |
+| [8VC Fellowship](https://venturefellowships.com/fellowships/8vc-fellowship) | 8VC | Paid Internship / Fellowship | Paid 3-month summer internship compensation via host 8VC portfolio startups plus housing support and exclusive 8VC ... | [Score 60s](https://venturefellowships.com/copilot?program=8vc-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=8vc-fellowship) |
+| [Susa Venture Fellows](https://venturefellowships.com/fellowships/susa-ventures-fellowship) | Susa Ventures | Program / Community | Non-dilutive 4-to-6 month VC mentorship and deal-sourcing cohort pairing fellows 1:1 with Susa Ventures partners an... | [Score 60s](https://venturefellowships.com/copilot?program=susa-ventures-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=susa-ventures-fellowship) |
+| [Notable Capital NextGen AI Fellowship](https://venturefellowships.com/fellowships/notable-capital-fellowship) | Notable Capital | Paid Internship / Fellowship | Tuition-free 8-week summer AI builder curriculum and Demo Day experience paired with portfolio company internship p... | [Score 60s](https://venturefellowships.com/copilot?program=notable-capital-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=notable-capital-fellowship) |
+| [Interact Fellowship](https://venturefellowships.com/fellowships/interact-fellowship) | Interact | Program / Community | Strictly 0% equity community fellowship funded by sponsors/foundation (retreats, mentorship, writing circles, and F... | [Score 60s](https://venturefellowships.com/copilot?program=interact-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=interact-fellowship) |
+
+---
+
+## Top Non-Dilutive 0%-Equity Grants (Sample of 21 Verified Grants)
+
+| Program | Organization | Model | Published Capital / Terms | Prep & Calendar |
+| :--- | :--- | :--- | :--- | :--- |
+| [Thiel Fellowship](https://venturefellowships.com/fellowships/thiel-fellowship) | Thiel Foundation | Non-Dilutive Grant | Two-year non-dilutive grant (expanded from $100,000 to $200,000 over two years in published 2024 program updates; v... | [Score 60s](https://venturefellowships.com/copilot?program=thiel-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=thiel-fellowship) |
+| [Emergent Ventures (Mercatus Center)](https://venturefellowships.com/fellowships/emergent-ventures) | Mercatus Center at George Mason University | Non-Dilutive Grant | Non-dilutive grants and fellowships sized to the project (ranging from small microgrants to larger fellowship award... | [Score 60s](https://venturefellowships.com/copilot?program=emergent-ventures) · [.ics](https://venturefellowships.com/api/ics?slug=emergent-ventures) |
+| [Activate Fellowship](https://venturefellowships.com/fellowships/activate-fellowship) | Activate Global | Non-Dilutive Grant | Two-year non-dilutive fellowship providing an annual living stipend, research support funding, lab ecosystem integr... | [Score 60s](https://venturefellowships.com/copilot?program=activate-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=activate-fellowship) |
+| [O'Shaughnessy Fellowships](https://venturefellowships.com/fellowships/oshaughnessy-fellowships) | O'Shaughnessy Ventures (OSV) | Non-Dilutive Grant | Published annual non-dilutive fellowships of $100,000 for one year plus smaller non-dilutive OSV Grants (historical... | [Score 60s](https://venturefellowships.com/copilot?program=oshaughnessy-fellowships) · [.ics](https://venturefellowships.com/api/ics?slug=oshaughnessy-fellowships) |
+| [1517 Fund Medici Project](https://venturefellowships.com/fellowships/1517-medici-project) | 1517 Fund | Non-Dilutive Grant | Non-dilutive microgrants (published at $1,000) with zero equity taken, paired with community access to 1517 Fund me... | [Score 60s](https://venturefellowships.com/copilot?program=1517-medici-project) · [.ics](https://venturefellowships.com/api/ics?slug=1517-medici-project) |
+| [Soma Capital Fellowship](https://venturefellowships.com/fellowships/soma-capital-fellowship) | Soma Capital | Non-Dilutive Grant | Non-dilutive grant program (Soma Scholars / Soma Fellowship cohorts have published non-dilutive grants up to $100,0... | [Score 60s](https://venturefellowships.com/copilot?program=soma-capital-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=soma-capital-fellowship) |
+| [Lightspeed Venture Partners Fellowship](https://venturefellowships.com/fellowships/lightspeed-fellowship) | Lightspeed Venture Partners | Non-Dilutive Grant | Historically structured as a non-dilutive summer grant/stipend plus workspace and partner mentorship (confirm live ... | [Score 60s](https://venturefellowships.com/copilot?program=lightspeed-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=lightspeed-fellowship) |
+| [Schmidt Science Fellows](https://venturefellowships.com/fellowships/schmidt-science-fellows) | Schmidt Sciences (in partnership with Rhodes Trust) | Non-Dilutive Grant | Non-dilutive postdoctoral stipend (published at $110,000 per year for up to two years) plus global science leadersh... | [Score 60s](https://venturefellowships.com/copilot?program=schmidt-science-fellows) · [.ics](https://venturefellowships.com/api/ics?slug=schmidt-science-fellows) |
+| [Anthropic Fellows Program](https://venturefellowships.com/fellowships/anthropic-fellows) | Anthropic | Non-Dilutive Grant | 4-month full-time funded research fellowship providing weekly stipend, compute budget, shared research hub access, ... | [Score 60s](https://venturefellowships.com/copilot?program=anthropic-fellows) · [.ics](https://venturefellowships.com/api/ics?slug=anthropic-fellows) |
+| [Hertz Fellowship](https://venturefellowships.com/fellowships/hertz-fellowship) | Fannie and John Hertz Foundation | Non-Dilutive Grant | Non-dilutive PhD fellowship valued up to $250,000+: $38,000 nine-month stipend + full tuition equivalent for up to ... | [Score 60s](https://venturefellowships.com/copilot?program=hertz-fellowship) · [.ics](https://venturefellowships.com/api/ics?slug=hertz-fellowship) |
+| [NSF Graduate Research Fellowship (GRFP)](https://venturefellowships.com/fellowships/nsf-grfp) | National Science Foundation (NSF) | Non-Dilutive Grant | Non-dilutive federal graduate fellowship providing a $37,000 annual stipend directly to the fellow plus a $16,000 C... | [Score 60s](https://venturefellowships.com/copilot?program=nsf-grfp) · [.ics](https://venturefellowships.com/api/ics?slug=nsf-grfp) |
+| [America's Seed Fund (NSF SBIR / STTR)](https://venturefellowships.com/fellowships/nsf-sbir) | National Science Foundation (NSF) | Non-Dilutive Grant | Non-dilutive federal R&D grants starting up to $305,000 in Phase I (6–18 months) with potential Phase II awards exc... | [Score 60s](https://venturefellowships.com/copilot?program=nsf-sbir) · [.ics](https://venturefellowships.com/api/ics?slug=nsf-sbir) |
+
+---
+
+## Flagship Pre-Seed & SAFE Accelerators
+
+| Program | Organization | Model | Published Capital / Terms | Prep & Calendar |
+| :--- | :--- | :--- | :--- | :--- |
+| [Y Combinator](https://venturefellowships.com/fellowships/y-combinator) | Y Combinator | SAFE / Equity Investment | Published standard deal invests $500,000 across two SAFEs ($125,000 for 7% equity plus $375,000 on an uncapped SAFE... | [Score 60s](https://venturefellowships.com/copilot?program=y-combinator) · [.ics](https://venturefellowships.com/api/ics?slug=y-combinator) |
+| [South Park Commons Founder Fellowship](https://venturefellowships.com/fellowships/south-park-commons) | South Park Commons | SAFE / Equity Investment | Published fellowship terms have featured $400,000 for 7% equity via SAFE plus a follow-on investment commitment in ... | [Score 60s](https://venturefellowships.com/copilot?program=south-park-commons) · [.ics](https://venturefellowships.com/api/ics?slug=south-park-commons) |
+| [Z Fellows](https://venturefellowships.com/fellowships/z-fellows) | Z Fellows | SAFE / Equity Investment | Published structure provides a $10,000 investment (historically structured as an early equity/SAFE check) alongside... | [Score 60s](https://venturefellowships.com/copilot?program=z-fellows) · [.ics](https://venturefellowships.com/api/ics?slug=z-fellows) |
+| [Entrepreneur First](https://venturefellowships.com/fellowships/entrepreneur-first) | Entrepreneur First (EF) | SAFE / Equity Investment | Provides living stipend/support during team formation and invests pre-seed equity/SAFE capital into teams passing I... | [Score 60s](https://venturefellowships.com/copilot?program=entrepreneur-first) · [.ics](https://venturefellowships.com/api/ics?slug=entrepreneur-first) |
+| [Antler Residency](https://venturefellowships.com/fellowships/antler-residency) | Antler | SAFE / Equity Investment | Cohort residency with regional stipend/support structures in select hubs; teams approved at Investment Committee re... | [Score 60s](https://venturefellowships.com/copilot?program=antler-residency) · [.ics](https://venturefellowships.com/api/ics?slug=antler-residency) |
+| [Sequoia Arc](https://venturefellowships.com/fellowships/sequoia-arc) | Sequoia Capital | SAFE / Equity Investment | Early-stage equity/SAFE investment combined with an in-person multi-week catalyst (published cohorts have featured ... | [Score 60s](https://venturefellowships.com/copilot?program=sequoia-arc) · [.ics](https://venturefellowships.com/api/ics?slug=sequoia-arc) |
+| [a16z Speedrun](https://venturefellowships.com/fellowships/a16z-speedrun) | Andreessen Horowitz (a16z) | SAFE / Equity Investment | Upfront early-stage equity/SAFE investment paired with a 12-week in-person accelerator program and partner credits ... | [Score 60s](https://venturefellowships.com/copilot?program=a16z-speedrun) · [.ics](https://venturefellowships.com/api/ics?slug=a16z-speedrun) |
+| [HF0 Residency](https://venturefellowships.com/fellowships/hf0-residency) | HF0 | SAFE / Equity Investment | Published residency structure combines a 12-week San Francisco live-in environment, operational/compute support, an... | [Score 60s](https://venturefellowships.com/copilot?program=hf0-residency) · [.ics](https://venturefellowships.com/api/ics?slug=hf0-residency) |
+| [Pioneer](https://venturefellowships.com/fellowships/pioneer) | Pioneer | SAFE / Equity Investment | Remote startup tournament and accelerator offering mentorship, peer feedback, and pre-seed equity/SAFE investment f... | [Score 60s](https://venturefellowships.com/copilot?program=pioneer) · [.ics](https://venturefellowships.com/api/ics?slug=pioneer) |
+| [Persist Ventures / RSIO Venture Operator Fellowship](https://venturefellowships.com/fellowships/persist-rsio-venture-operator) | Persist Ventures & RSIO | SAFE / Equity Investment | Venture-studio operator and EIR partnership structured around equity and/or revenue ownership tied to operating and... | [Score 60s](https://venturefellowships.com/copilot?program=persist-rsio-venture-operator) · [.ics](https://venturefellowships.com/api/ics?slug=persist-rsio-venture-operator) |
+
+---
+
+## Live Interactive Web Tools & Campus Partner Program
+
+- **AI Committee Memo Scorer:** [venturefellowships.com/copilot](https://venturefellowships.com/copilot)
+- **AI Partner Mock Interview Simulator:** [venturefellowships.com/mock-interview](https://venturefellowships.com/mock-interview)
+- **SAFE / MFN vs. 0%-Equity Grant Dilution Calculator:** [venturefellowships.com/#vf-equity-comparator](https://venturefellowships.com/#vf-equity-comparator)
+- **Campus VC Club & Creator Partners (30% Lifetime Share):** [venturefellowships.com/creators](https://venturefellowships.com/creators)
+- **Agent Docs & Full Catalog:** [venturefellowships.com/llms.txt](https://venturefellowships.com/llms.txt)

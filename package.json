@@ -1,0 +1,46 @@
+{
+  "name": "venturefellowships-mcp",
+  "version": "1.1.0",
+  "description": "Zero-auth MCP server and 2026 verified directory for 60 startup fellowships, 0%-equity grants, and student VC programs.",
+  "type": "module",
+  "main": "bin/venturefellowships-mcp.mjs",
+  "bin": {
+    "venturefellowships-mcp": "bin/venturefellowships-mcp.mjs"
+  },
+  "files": [
+    "bin/venturefellowships-mcp.mjs",
+    "glama.json",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node bin/venturefellowships-mcp.mjs",
+    "test": "node bin/venturefellowships-mcp.mjs --self-test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "startup-fellowships",
+    "venture-capital",
+    "student-vc",
+    "grants",
+    "non-dilutive",
+    "y-combinator",
+    "thiel-fellowship",
+    "bessemer-fellows"
+  ],
+  "author": "VentureFellowships <hello@venturefellowships.com>",
+  "license": "MIT",
+  "homepage": "https://venturefellowships.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theguysaccount/venturefellowships-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theguysaccount/venturefellowships-mcp/issues"
+  }
+}
