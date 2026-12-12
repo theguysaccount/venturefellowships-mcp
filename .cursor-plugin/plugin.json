@@ -1,0 +1,36 @@
+{
+  "name": "venturefellowships",
+  "displayName": "VentureFellowships",
+  "version": "1.1.0",
+  "description": "Zero-auth Streamable HTTP MCP server for VentureFellowships: search and compare 60 verified startup fellowships, 0%-equity non-dilutive grants, and student VC programs, match programs to a founder profile, and score draft memos against committee rubrics.",
+  "author": {
+    "name": "VentureFellowships",
+    "email": "hello@venturefellowships.com"
+  },
+  "publisher": "theguysaccount",
+  "homepage": "https://venturefellowships.com/mcp",
+  "repository": "https://github.com/theguysaccount/venturefellowships-mcp",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "category": "productivity",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "startup-fellowships",
+    "grants",
+    "non-dilutive",
+    "venture-capital",
+    "student-vc",
+    "founders",
+    "streamable-http"
+  ],
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "startup-fellowships",
+    "grants",
+    "non-dilutive"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

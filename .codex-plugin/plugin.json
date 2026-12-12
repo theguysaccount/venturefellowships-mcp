@@ -1,0 +1,47 @@
+{
+  "name": "venturefellowships",
+  "version": "1.1.0",
+  "description": "Zero-auth Streamable HTTP MCP server for VentureFellowships: search and compare 60 verified startup fellowships, 0%-equity non-dilutive grants, and student VC programs, match programs to a founder profile, and score draft memos against committee rubrics.",
+  "author": {
+    "name": "VentureFellowships",
+    "url": "https://venturefellowships.com"
+  },
+  "homepage": "https://venturefellowships.com/mcp",
+  "repository": "https://github.com/theguysaccount/venturefellowships-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "startup-fellowships",
+    "grants",
+    "non-dilutive",
+    "venture-capital",
+    "student-vc",
+    "founders",
+    "streamable-http"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "VentureFellowships",
+    "shortDescription": "Search 60 startup fellowships, 0% grants & score memos",
+    "longDescription": "Zero-auth Streamable HTTP MCP server for VentureFellowships: search and compare 60 verified startup fellowships, 0%-equity non-dilutive grants, and student VC programs, match programs to a founder profile, and score draft memos against committee rubrics.",
+    "developerName": "VentureFellowships",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "websiteURL": "https://venturefellowships.com/mcp",
+    "supportURL": "https://venturefellowships.com/mcp",
+    "privacyPolicyURL": "https://github.com/theguysaccount/venturefellowships-mcp/blob/main/SECURITY.md",
+    "defaultPrompt": [
+      "Match non-dilutive 0%-equity startup fellowships for a technical founder building AI infrastructure.",
+      "Compare Thiel Fellowship and O'Shaughnessy Fellowships side by side on terms and rubric.",
+      "Score my draft fellowship memo against the Bessemer Fellows committee rubric."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "screenshots": [],
+    "brandColor": "#059669"
+  }
+}

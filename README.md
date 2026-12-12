@@ -1,23 +1,81 @@
-# VentureFellowships MCP & 2026 Fellowship Directory
+# VentureFellowships — 60 Startup Fellowships & 0% Grants MCP
 
-Zero-auth **Model Context Protocol (MCP)** server and verified **2026 directory of 60 startup fellowships, 0%-equity grants, and student VC programs** for **Claude**, **Cursor**, **Windsurf**, **Antigravity**, and **OpenAI Codex** — built by [VentureFellowships](https://venturefellowships.com/).
+[![theguysaccount/venturefellowships-mcp MCP server](https://glama.ai/mcp/servers/theguysaccount/venturefellowships-mcp/badges/score.svg)](https://glama.ai/mcp/servers/theguysaccount/venturefellowships-mcp) [![skills.sh](https://img.shields.io/badge/skills.sh-venturefellowships--mcp-111827)](https://skills.sh/theguysaccount/venturefellowships-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.theguysaccount%2Fventurefellowships-2563eb)](https://registry.modelcontextprotocol.io/v0/servers?search=venturefellowships) [![Validate Manifests & Skills](https://github.com/theguysaccount/venturefellowships-mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/theguysaccount/venturefellowships-mcp/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-- **Direct Streamable HTTP MCP Endpoint:** `https://venturefellowships.com/api/mcp`
-- **Official MCP Registry:** `com.venturefellowships/fellowships`
-- **1-Click Student-VC Calendar (.ics):** [Subscribe to all 15 Student-VC deadlines](https://venturefellowships.com/api/ics?track=student-vc-fellowships)
-- **1-Click Rolling Grants Calendar (.ics):** [Subscribe to open rolling fellowships](https://venturefellowships.com/api/ics?filter=rolling)
-- **Markdown Agent Search:** `https://venturefellowships.com/.well-known/search?q=non-dilutive&limit=10`
+Zero-auth Streamable HTTP MCP server for VentureFellowships: search and compare 60 verified startup fellowships, 0%-equity non-dilutive grants, and student VC programs, match programs to a founder profile, and score draft memos against committee rubrics.
+
+- **Remote MCP Endpoint:** `https://venturefellowships.com/api/mcp`
+- **Live Server Info:** `venturefellowships-mcp` `v1.1.0` (5 verified live tools)
+- **Official MCP Registry:** `io.github.theguysaccount/venturefellowships`
+- **Website & Documentation:** [https://venturefellowships.com/mcp](https://venturefellowships.com/mcp)
+- **Privacy & Security:** [https://github.com/theguysaccount/venturefellowships-mcp/blob/main/SECURITY.md](https://github.com/theguysaccount/venturefellowships-mcp/blob/main/SECURITY.md) · [SECURITY.md](./SECURITY.md)
 
 ---
 
-## Option 1 — Direct Streamable HTTP (Recommended, Zero Install)
+## Install as a Plugin or Agent Skill
 
-### Claude Code CLI
+### Claude Code Plugin Marketplace (MCP Server + Skill)
+```text
+/plugin install venturefellowships --marketplace theguysaccount/venturefellowships-mcp
+```
+Or add the marketplace first:
+```text
+/plugin marketplace add theguysaccount/venturefellowships-mcp
+/plugin install venturefellowships@venturefellowships
+```
+
+### Universal Agent Skills CLI (`npx skills`)
+Works across Claude Code, Codex, Cursor, Windsurf, OpenClaw, OpenCode, Antigravity, and other Agent Skills clients:
+```bash
+npx skills add theguysaccount/venturefellowships-mcp
+```
+
+### Validated Multi-Client Manifests Included
+- **Official MCP Registry & Glama:** `server.json` (`io.github.theguysaccount/venturefellowships`) + `glama.json`
+- **Claude Code:** `.claude-plugin/marketplace.json` + `.claude-plugin/plugin.json` + `.mcp.json`
+- **OpenAI Codex:** `.codex-plugin/plugin.json` + `.mcp.json`
+- **Cursor:** `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json` + `mcp.json`
+- **Open Agent Plugins 1.0.0:** `plugin.json` + `mcp.json` + `skills/venturefellowships/SKILL.md`
+
+---
+
+## Connect the Remote MCP Server (All Clients)
+
+> **Zero-Auth:** No API key or account signup is required to connect and call tools.
+
+### Claude Code
 ```bash
 claude mcp add --transport http venturefellowships https://venturefellowships.com/api/mcp
 ```
 
-### Cursor / Windsurf / Claude Desktop JSON
+### Claude Desktop
+1. Open **Settings → Connectors → Add custom connector** and enter `https://venturefellowships.com/api/mcp`.
+2. Or add via `mcp-remote` in `claude_desktop_config.json`:
+```json
+{
+  "mcpServers": {
+    "venturefellowships": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://venturefellowships.com/api/mcp"]
+    }
+  }
+}
+```
+
+### OpenAI Codex
+```bash
+codex mcp add venturefellowships --url https://venturefellowships.com/api/mcp
+```
+Or add to `~/.codex/config.toml`:
+```toml
+[mcp_servers.venturefellowships]
+url = "https://venturefellowships.com/api/mcp"
+```
+
+### Cursor
+[![Install in Cursor](https://img.shields.io/badge/Cursor-Install%20VentureFellowships%20MCP-111827)](https://cursor.com/en/install-mcp?name=venturefellowships&config=eyJ1cmwiOiAiaHR0cHM6Ly92ZW50dXJlZmVsbG93c2hpcHMuY29tL2FwaS9tY3AifQ%3D%3D)
+
+Or add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
 ```json
 {
   "mcpServers": {
@@ -28,16 +86,115 @@ claude mcp add --transport http venturefellowships https://venturefellowships.co
 }
 ```
 
-### OpenAI Codex CLI (`~/.codex/config.toml`)
-```toml
-[mcp_servers.venturefellowships]
-url = "https://venturefellowships.com/api/mcp"
+### Windsurf
+Add to `~/.codeium/windsurf/mcp_config.json`:
+```json
+{
+  "mcpServers": {
+    "venturefellowships": {
+      "serverUrl": "https://venturefellowships.com/api/mcp"
+    }
+  }
+}
 ```
 
----
+### Cline
+Add to `cline_mcp_settings.json`:
+```json
+{
+  "mcpServers": {
+    "venturefellowships": {
+      "type": "streamableHttp",
+      "url": "https://venturefellowships.com/api/mcp",
+      "disabled": false
+    }
+  }
+}
+```
 
-## Option 2 — Local Stdio Bridge (`npx`, Node >= 18)
+### Roo Code
+Add to `.roo/mcp.json` or `mcp_settings.json`:
+```json
+{
+  "mcpServers": {
+    "venturefellowships": {
+      "type": "streamable-http",
+      "url": "https://venturefellowships.com/api/mcp"
+    }
+  }
+}
+```
 
+### OpenCode
+Add to `opencode.json`:
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "venturefellowships": {
+      "type": "remote",
+      "url": "https://venturefellowships.com/api/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+### OpenClaw
+Add to `~/.openclaw/openclaw.json`:
+```json
+{
+  "mcp": {
+    "servers": {
+      "venturefellowships": {
+        "url": "https://venturefellowships.com/api/mcp",
+        "transport": "streamable-http"
+      }
+    }
+  }
+}
+```
+
+### VS Code (GitHub Copilot)
+[![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install%20VentureFellowships%20MCP-007ACC)](https://vscode.dev/redirect/mcp/install?name=venturefellowships&config=%7B%22name%22%3A%20%22venturefellowships%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A//venturefellowships.com/api/mcp%22%7D)
+
+Or add to `.vscode/mcp.json`:
+```json
+{
+  "servers": {
+    "venturefellowships": {
+      "type": "http",
+      "url": "https://venturefellowships.com/api/mcp"
+    }
+  }
+}
+```
+
+### Zed
+Add to Zed `settings.json`:
+```json
+{
+  "context_servers": {
+    "venturefellowships": {
+      "url": "https://venturefellowships.com/api/mcp"
+    }
+  }
+}
+```
+
+### Antigravity
+Add to `~/.gemini/config/mcp_config.json`:
+```json
+{
+  "mcpServers": {
+    "venturefellowships": {
+      "url": "https://venturefellowships.com/api/mcp"
+    }
+  }
+}
+```
+
+### Local Stdio Bridge (`npx`, Node >= 18)
 ```json
 {
   "mcpServers": {
@@ -49,17 +206,40 @@ url = "https://venturefellowships.com/api/mcp"
 }
 ```
 
+
 ---
 
-## 5 Zero-Auth MCP Tools
+## Verified Live MCP Tools (5 Tools)
 
-| Tool | Purpose | Key Parameters |
-| :--- | :--- | :--- |
-| `search_fellowships` | Filter all 60 verified fellowships by keyword, track, equity model, or eligibility | `query`, `equityModel`, `track`, `eligibility`, `limit` |
-| `get_fellowship_rubric` | Pull verified funding terms, cadence, disqualifiers, and prep rubric for any slug | `slug` (e.g. `bessemer-fellows`, `ewor`) |
-| `compare_fellowships` | Side-by-side equity, capital terms, and prep priorities for any 2 fellowships | `slugA`, `slugB` |
-| `match_fellowships_for_founder` | Rank best-fit programs by applicant stage, 0%-equity preference, and domain | `stage`, `preferZeroEquity`, `domain`, `limit` |
-| `score_fellowship_memo` | Grade a draft fellowship memo (60+ chars) on 5 committee axes and return a scorecard link | `programSlug`, `memo`, `applicantStage`, `lang` |
+Documented directly from live `POST https://venturefellowships.com/api/mcp` JSON-RPC `tools/list` (`venturefellowships-mcp` v1.1.0):
+
+| Tool | Parameters (`*` required) | Description |
+| --- | --- | --- |
+| `search_fellowships` | `query`, `equityModel`, `track`, `eligibility`, `limit` | Search and filter the 60 verified startup, non-dilutive grant, hard-tech science, and student VC fellowships on venturefellowships.com by keyword, equity model, track, eligibility, or… |
+| `get_fellowship_rubric` | `slug`* | Retrieve the full verified profile, funding terms, cadence, best-fit signals, disqualifiers, and preparation rubric for any fellowship slug (e.g. 'bessemer-fellows', 'contrary-fellowship'… |
+| `compare_fellowships` | `slugA`*, `slugB`* | Compare two verified fellowships side by side across equity model, funding terms, location/cadence, eligibility focus, and committee prep priorities. |
+| `match_fellowships_for_founder` | `stage`, `preferZeroEquity`, `domain`, `limit` | Rank and match all 60 verified startup, research, non-dilutive grant, and VC fellowships to a specific applicant stage, equity preference, geography, and domain. |
+| `score_fellowship_memo` | `programSlug`, `memo`*, `applicantStage`, `lang` | Evaluate an applicant's draft fellowship memo or 3-line pitch against a verified fellowship committee rubric (returns 5-axis score, top 2 rejection triggers, 1 free rewrite, and… |
+
+---
+
+## Machine Discovery Endpoints
+
+| Standard | Live URL |
+| --- | --- |
+| Streamable HTTP MCP Endpoint | [`https://venturefellowships.com/api/mcp`](https://venturefellowships.com/api/mcp) |
+| MCP Discovery Manifest | [`https://venturefellowships.com/.well-known/mcp.json`](https://venturefellowships.com/.well-known/mcp.json) |
+| MCP Server Card | [`https://venturefellowships.com/.well-known/mcp/server-card.json`](https://venturefellowships.com/.well-known/mcp/server-card.json) |
+| LLM Documentation | [`https://venturefellowships.com/llms.txt`](https://venturefellowships.com/llms.txt) |
+
+---
+
+## Security, Privacy & License
+
+- **Security:** See [SECURITY.md](./SECURITY.md) for responsible disclosure and architecture details.
+- **Privacy:** [https://github.com/theguysaccount/venturefellowships-mcp/blob/main/SECURITY.md](https://github.com/theguysaccount/venturefellowships-mcp/blob/main/SECURITY.md)
+- **Changelog:** See [CHANGELOG.md](./CHANGELOG.md)
+- **License:** [MIT](./LICENSE)
 
 ---
 

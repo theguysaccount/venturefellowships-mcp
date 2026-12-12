@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "venturefellowships": {
+      "type": "http",
+      "url": "https://venturefellowships.com/api/mcp"
+    }
+  }
+}

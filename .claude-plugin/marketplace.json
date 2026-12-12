@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "venturefellowships",
+  "owner": {
+    "name": "VentureFellowships",
+    "email": "hello@venturefellowships.com",
+    "url": "https://venturefellowships.com"
+  },
+  "metadata": {
+    "description": "Official VentureFellowships Claude Code plugin marketplace: Zero-auth MCP for 60 startup fellowships, 0%-equity grants, student VC programs & memo grading.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "venturefellowships",
+      "source": "./",
+      "description": "Zero-auth Streamable HTTP MCP server for VentureFellowships: search and compare 60 verified startup fellowships, 0%-equity non-dilutive grants, and student VC programs, match programs to a founder profile, and score draft memos against committee rubrics.",
+      "version": "1.1.0",
+      "author": {
+        "name": "VentureFellowships",
+        "email": "hello@venturefellowships.com",
+        "url": "https://venturefellowships.com"
+      },
+      "homepage": "https://venturefellowships.com/mcp",
+      "repository": "https://github.com/theguysaccount/venturefellowships-mcp",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "mcp",
+        "mcp-server",
+        "startup-fellowships",
+        "grants",
+        "non-dilutive",
+        "venture-capital",
+        "student-vc",
+        "founders",
+        "streamable-http"
+      ]
+    }
+  ]
+}
