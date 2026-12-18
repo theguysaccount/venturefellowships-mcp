@@ -2,6 +2,12 @@
 
 All notable changes to `theguysaccount/venturefellowships-mcp` are documented in this file.
 
+## [1.2.0] - 2026-12-18
+
+- Free draft checks now use English writing rules and return no share card.
+- Added optional paid AI reviews, pricing, a human checkout link and a credit balance tool.
+- Restricted paid bridge requests to the official endpoint and disabled HTTP redirects.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

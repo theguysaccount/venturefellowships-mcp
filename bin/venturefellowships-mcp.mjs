@@ -16,7 +16,7 @@ function getArgValue(flag) {
 const endpoint = getArgValue('--url') || process.env.VF_MCP_URL || DEFAULT_ENDPOINT;
 
 if (args.includes('--version') || args.includes('-v')) {
-  process.stdout.write('venturefellowships-mcp 1.1.0\n');
+  process.stdout.write('venturefellowships-mcp 1.2.0\n');
   process.exit(0);
 }
 
@@ -30,6 +30,7 @@ if (args.includes('--help') || args.includes('-h')) {
       '  venturefellowships-mcp [--url https://venturefellowships.com/api/mcp] [--self-test]',
       '',
       'Environment:',
+      '  VF_MCP_KEY  Optional paid review key from your secret manager',
       '  VF_MCP_URL  Override remote Streamable HTTP MCP endpoint',
       '',
     ].join('\n')
@@ -47,12 +48,18 @@ async function forwardJsonRpc(msg) {
   const isNotification =
     msg.id === undefined || msg.id === null || String(msg.method || '').startsWith('notifications/');
   try {
+    const paid=msg.method==='tools/call'&&['review_fellowship_memo','check_credits'].includes(msg.params?.name);
+    if(paid&&endpoint!==DEFAULT_ENDPOINT)throw Error('Use the official endpoint');
+    const token=paid?process.env.VF_MCP_KEY:'';
+    if(token&&!/^vfmc_[a-f0-9]{64}$/.test(token))throw Error('Invalid key');
     const res = await fetch(endpoint, {
+      redirect:'error',signal:AbortSignal.timeout(40000),
       method: 'POST',
       headers: {
+        ...(token?{Authorization:'Bearer '+token}:{}),
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        'User-Agent': 'venturefellowships-mcp/1.1.0',
+        'User-Agent': args.includes('--self-test')?'MCP-Probe/1.2.0':'venturefellowships-mcp/1.2.0',
       },
       body: JSON.stringify(msg),
     });
@@ -71,7 +78,7 @@ async function forwardJsonRpc(msg) {
       id: msg.id,
       error: {
         code: -32603,
-        message: `VentureFellowships MCP upstream error: ${err?.message || 'Unknown error'}`,
+        message: 'Check the endpoint, key and connection.',
       },
     };
   }
@@ -84,7 +91,7 @@ async function runSelfTest() {
     method: 'initialize',
     params: {
       protocolVersion: '2025-03-26',
-      clientInfo: { name: 'venturefellowships-mcp-self-test', version: '1.1.0' },
+      clientInfo: { name: 'venturefellowships-mcp-self-test', version: '1.2.0' },
       capabilities: {},
     },
   });
@@ -113,6 +120,7 @@ async function runSelfTest() {
     'compare_fellowships',
     'match_fellowships_for_founder',
     'score_fellowship_memo',
+    'get_pricing_and_checkout','prepare_checkout','check_credits','review_fellowship_memo',
   ]) {
     if (!toolNames.includes(req)) {
       throw new Error(`Missing expected tool "${req}" in [${toolNames.join(', ')}]`);

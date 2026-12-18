@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.theguysaccount/venturefellowships",
-  "title": "VentureFellowships — 60 Startup Fellowships & 0% Grants MCP",
-  "description": "Zero-auth MCP for 60 startup fellowships, 0%-equity grants, student VC programs & memo grading.",
-  "version": "1.1.0",
+  "title": "VentureFellowships",
+  "description": "Compare 60 programs, check a draft for free or buy three AI memo reviews for $5.",
+  "version": "1.2.0",
   "websiteUrl": "https://venturefellowships.com/mcp",
   "icons": [
     {

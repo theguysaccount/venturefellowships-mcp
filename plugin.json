@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "venturefellowships",
-  "version": "1.1.0",
-  "description": "Zero-auth Streamable HTTP MCP server for VentureFellowships: search and compare 60 verified startup fellowships, 0%-equity non-dilutive grants, and student VC programs, match programs to a founder profile, and score draft memos against committee rubrics.",
+  "version": "1.2.0",
+  "description": "Compare 60 programs, check a draft for free or buy three AI memo reviews for $5.",
   "author": {
     "name": "VentureFellowships",
     "email": "hello@venturefellowships.com",

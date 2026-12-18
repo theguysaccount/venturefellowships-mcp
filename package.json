@@ -1,7 +1,7 @@
 {
   "name": "venturefellowships-mcp",
-  "version": "1.1.0",
-  "description": "Zero-auth MCP server and 2026 verified directory for 60 startup fellowships, 0%-equity grants, and student VC programs.",
+  "version": "1.2.0",
+  "description": "Compare 60 programs, check a draft for free or buy three AI memo reviews for $5.",
   "type": "module",
   "main": "bin/venturefellowships-mcp.mjs",
   "bin": {

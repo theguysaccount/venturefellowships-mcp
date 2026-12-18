@@ -1,16 +1,16 @@
-# VentureFellowships — 60 Startup Fellowships & 0% Grants MCP
+# VentureFellowships MCP
 
-[![theguysaccount/venturefellowships-mcp MCP server](https://glama.ai/mcp/servers/theguysaccount/venturefellowships-mcp/badges/score.svg)](https://glama.ai/mcp/servers/theguysaccount/venturefellowships-mcp) [![skills.sh](https://img.shields.io/badge/skills.sh-venturefellowships--mcp-111827)](https://skills.sh/theguysaccount/venturefellowships-mcp) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.theguysaccount%2Fventurefellowships-2563eb)](https://registry.modelcontextprotocol.io/v0/servers?search=venturefellowships) [![Validate Manifests & Skills](https://github.com/theguysaccount/venturefellowships-mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/theguysaccount/venturefellowships-mcp/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+Search 60 programs with `search_fellowships` and compare two with `compare_fellowships`. Remove names, contact details and secrets before sending drafts. `score_fellowship_memo` uses free server-side rules to check five English writing signals. It doesn’t predict admission or publish scorecards.
 
-Zero-auth Streamable HTTP MCP server for VentureFellowships: search and compare 60 verified startup fellowships, 0%-equity non-dilutive grants, and student VC programs, match programs to a founder profile, and score draft memos against committee rubrics.
+Buy three AI reviews for $5 at [venturefellowships.com/mcp](https://venturefellowships.com/mcp#pass). MCP credits never expire and are separate from web credits. Recover your key there in the same browser for 30 days after payment. It still works afterward. Set your MCP client’s `Authorization` header to `Bearer <key>`. Keep the key out of chat.
 
-- **Remote MCP Endpoint:** `https://venturefellowships.com/api/mcp`
-- **Live Server Info:** `venturefellowships-mcp` `v1.1.0` (5 verified live tools)
-- **Official MCP Registry:** `io.github.theguysaccount/venturefellowships`
-- **Website & Documentation:** [https://venturefellowships.com/mcp](https://venturefellowships.com/mcp)
-- **Privacy & Security:** [https://github.com/theguysaccount/venturefellowships-mcp/blob/main/SECURITY.md](https://github.com/theguysaccount/venturefellowships-mcp/blob/main/SECURITY.md) · [SECURITY.md](./SECURITY.md)
+With the applicant’s permission, call `review_fellowship_memo` with the redacted draft, `programSlug`, `useCredit=true` and a fresh `requestId`. Reuse that ID on retries to avoid a second charge. Cloudflare Workers AI processes the draft. Each completed review costs one credit even if you disconnect. Check your balance with `check_credits`.
 
----
+Save the reply immediately. VentureFellowships MCP stores neither drafts nor replies. Retrying a completed review won’t retrieve or regenerate it.
+
+Connect over Streamable HTTP at `https://venturefellowships.com/api/mcp`. Free tools require no key. Verify all dates and terms with the official program.
+
+[Official registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.theguysaccount%2Fventurefellowships/versions/latest) · [Try a free example](https://venturefellowships.com/mcp) · [Security](SECURITY.md)
 
 ## Install as a Plugin or Agent Skill
 
@@ -41,7 +41,7 @@ npx skills add theguysaccount/venturefellowships-mcp
 
 ## Connect the Remote MCP Server (All Clients)
 
-> **Zero-Auth:** No API key or account signup is required to connect and call tools.
+> Free tools require no account or key.
 
 ### Claude Code
 ```bash
@@ -209,19 +209,21 @@ Add to `~/.gemini/config/mcp_config.json`:
 
 ---
 
-## Verified Live MCP Tools (5 Tools)
+The optional local bridge accepts `VF_MCP_KEY` from your secret manager. It sends the key only to the official endpoint and only for `check_credits` and `review_fellowship_memo`. Keep keys out of configuration files and command arguments.
 
-Documented directly from live `POST https://venturefellowships.com/api/mcp` JSON-RPC `tools/list` (`venturefellowships-mcp` v1.1.0):
+## Tools
 
-| Tool | Parameters (`*` required) | Description |
-| --- | --- | --- |
-| `search_fellowships` | `query`, `equityModel`, `track`, `eligibility`, `limit` | Search and filter the 60 verified startup, non-dilutive grant, hard-tech science, and student VC fellowships on venturefellowships.com by keyword, equity model, track, eligibility, or… |
-| `get_fellowship_rubric` | `slug`* | Retrieve the full verified profile, funding terms, cadence, best-fit signals, disqualifiers, and preparation rubric for any fellowship slug (e.g. 'bessemer-fellows', 'contrary-fellowship'… |
-| `compare_fellowships` | `slugA`*, `slugB`* | Compare two verified fellowships side by side across equity model, funding terms, location/cadence, eligibility focus, and committee prep priorities. |
-| `match_fellowships_for_founder` | `stage`, `preferZeroEquity`, `domain`, `limit` | Rank and match all 60 verified startup, research, non-dilutive grant, and VC fellowships to a specific applicant stage, equity preference, geography, and domain. |
-| `score_fellowship_memo` | `programSlug`, `memo`*, `applicantStage`, `lang` | Evaluate an applicant's draft fellowship memo or 3-line pitch against a verified fellowship committee rubric (returns 5-axis score, top 2 rejection triggers, 1 free rewrite, and… |
-
----
+| Tool | Purpose |
+| --- | --- |
+| `search_fellowships` | Search and filter 60 startup, non-dilutive grant, hard-tech science, and student VC fellowships by keyword, equity model, track, eligibility, or domain; returns UTM-tagged applicant deep-links. |
+| `get_fellowship_rubric` | Get verified profile, funding terms, cadence, best-fit signals, disqualifiers, prep checklist, and program-specific deep-links for any fellowship slug (e.g. 'bessemer-fellows', 'contrary-fellowship', 'a16z-speedrun', 'thiel-fellowship'). |
+| `compare_fellowships` | Compare two fellowships side by side across equity model, funding terms, cadence, prep priorities, dilution math URL, and program-specific applicant deep-links. |
+| `match_fellowships_for_founder` | Rank and match 60 startup, research, non-dilutive grant, and VC fellowships to applicant stage, equity preference, and domain with program-specific deep-links. |
+| `score_fellowship_memo` | Run five free English writing checks. Rule-based, no AI call, no saved draft or scorecard. Redact personal and confidential information first. |
+| `get_pricing_and_checkout` | Get the $5 three-review MCP pass terms and human checkout page. Does not create a payment or spend credits. |
+| `prepare_checkout` | Get the $5 three-review MCP pass terms and human checkout page. Does not create a payment or spend credits. |
+| `check_credits` | Check remaining reviews with the client’s MCP bearer key. No credit spent. |
+| `review_fellowship_memo` | Spend one credit on a completed AI review with three edits and interview questions. Requires applicant approval, Cloudflare Workers AI processing, a redacted draft and a bearer key in the Authorization header. Reuse requestId on retries. Save the reply immediately. |
 
 ## Machine Discovery Endpoints
 
