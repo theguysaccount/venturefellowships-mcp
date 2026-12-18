@@ -1,5 +1,9 @@
 # VentureFellowships MCP
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/theguysaccount/venturefellowships-mcp/badge)](https://glama.ai/mcp/servers/theguysaccount/venturefellowships-mcp)
+[![MCPServers.org Listed](https://img.shields.io/badge/MCPServers.org-Listed-0F4C5C)](https://mcpservers.org/servers/theguysaccount/venturefellowships-mcp)
+[![MCPMails Directory](https://img.shields.io/badge/MCPMails.com-Listed-047857)](https://mcpmails.com/directory/venturefellowships)
+
 Search 60 programs with `search_fellowships` and compare two with `compare_fellowships`. Remove names, contact details and secrets before sending drafts. `score_fellowship_memo` uses free server-side rules to check five English writing signals. It doesn’t predict admission or publish scorecards.
 
 Buy three AI reviews for $5 at [venturefellowships.com/mcp](https://venturefellowships.com/mcp#pass). MCP credits never expire and are separate from web credits. Recover your key there in the same browser for 30 days after payment. It still works afterward. Set your MCP client’s `Authorization` header to `Bearer <key>`. Keep the key out of chat.
@@ -233,6 +237,9 @@ The optional local bridge accepts `VF_MCP_KEY` from your secret manager. It send
 | MCP Discovery Manifest | [`https://venturefellowships.com/.well-known/mcp.json`](https://venturefellowships.com/.well-known/mcp.json) |
 | MCP Server Card | [`https://venturefellowships.com/.well-known/mcp/server-card.json`](https://venturefellowships.com/.well-known/mcp/server-card.json) |
 | LLM Documentation | [`https://venturefellowships.com/llms.txt`](https://venturefellowships.com/llms.txt) |
+| Glama Listing | [`https://glama.ai/mcp/servers/theguysaccount/venturefellowships-mcp`](https://glama.ai/mcp/servers/theguysaccount/venturefellowships-mcp) |
+| MCPServers.org Listing | [`https://mcpservers.org/servers/theguysaccount/venturefellowships-mcp`](https://mcpservers.org/servers/theguysaccount/venturefellowships-mcp) |
+| MCPMails Directory | [`https://mcpmails.com/directory/venturefellowships`](https://mcpmails.com/directory/venturefellowships) |
 
 ---
 
@@ -307,6 +314,7 @@ The optional local bridge accepts `VF_MCP_KEY` from your secret manager. It send
 
 ## Live Interactive Web Tools & Campus Partner Program
 
+- **30-Second Fellowship Readiness Scorer & Shareable Benchmark:** [venturefellowships.com/readiness](https://venturefellowships.com/readiness)
 - **AI Committee Memo Scorer:** [venturefellowships.com/copilot](https://venturefellowships.com/copilot)
 - **AI Partner Mock Interview Simulator:** [venturefellowships.com/mock-interview](https://venturefellowships.com/mock-interview)
 - **SAFE / MFN vs. 0%-Equity Grant Dilution Calculator:** [venturefellowships.com/#vf-equity-comparator](https://venturefellowships.com/#vf-equity-comparator)
